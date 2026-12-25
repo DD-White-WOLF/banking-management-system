@@ -1,0 +1,17 @@
+name: C++ Build and Test
+
+on: [push, pull_request]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compile
+        run: g++ -std=c++17 main.cpp -o bank
+
+      - name: Test banking operations
+        run: |
+          printf '1\n101\nDemo\n2\n101\n500\n3\n101\n200\n4\n101\n5\n' | ./bank
+          printf '4\n101\n5\n' | ./bank | grep 'Balance: Rs. 300'
